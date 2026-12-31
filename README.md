@@ -10,12 +10,6 @@ Sistema de Visão Computacional de alta performance desenvolvido para monitorame
 * **Alertas Inteligentes:** Notificações por voz (Linux `spd-say`) e alarmes sonoros configuráveis.
 * **Persistência de Dados:** Geração automática de logs em CSV e capturas de tela dos eventos detectados.
 
-## Stack Tecnológica
-* **Linguagem:** Python 3.12
-* **Visão Computacional:** OpenCV (MOG2 Background Subtraction + Centroid Tracking)
-* **Web Framework:** Flask
-* **Distribuição:** PyInstaller (Executável Standalone)
-
 ## Como Usar
 
 ### 1. Executável (Recomendado)
