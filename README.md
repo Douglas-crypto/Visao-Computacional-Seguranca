@@ -32,8 +32,6 @@ chmod +x VisionIA
 
 **O que deve acontecer:** abre uma janela com a imagem da câmera e uma linha no meio, e o painel abre no navegador em `http://localhost:5000`. Para sair, clique na janela da câmera e aperte `q`.
 
-> A versão v1.0.0 tem um erro na contagem, já corrigido no código-fonte. Até sair uma versão nova, use a Opção 2.
-
 ### Opção 2: pelo código-fonte
 No Terminal, um comando de cada vez:
 ```bash
@@ -59,8 +57,7 @@ pyinstaller --onefile --name VisionIA src/capture.py
 O arquivo é criado em `dist/VisionIA`.
 
 ### Pendências
-- Validar a contagem com webcam e pessoas reais.
-- Publicar uma release com o executável atualizado.
+- Validar a contagem com pessoas passando (já testada com webcam e objetos).
 - Exibir mensagem de erro clara quando não houver câmera.
 - Evitar que fotos do mesmo segundo se sobrescrevam.
 - Proteger o painel web com senha.
