@@ -152,7 +152,7 @@ class Rastreador:
             cx, cy = (x + x + w) // 2, (y + y + h) // 2
             objeto_ja_rastreado = False
             for id, pt in self.centros_objetos.items():
-                if math.hypot(cx - pt[0], cy - pt[1]) < 60:
+                if math.hypot(cx - pt[0], cy - pt[1]) < 100:
                     self.centros_objetos[id] = (cx, cy)
                     objetos_id.append([x, y, w, h, id])
                     objeto_ja_rastreado = True
@@ -198,7 +198,7 @@ def sistema_principal():
     
     entradas, saidas = 0, 0
     limite_maximo = 5
-    ids_contados = set()
+    lados = {}
 
     while True:
         ret, frame = cap.read()
@@ -216,20 +216,20 @@ def sistema_principal():
         objetos = rastreador.atualizar(deteccoes)
         for x, y, w, h, id in objetos:
             cy = y + h // 2
-            if id not in ids_contados:
-                if cy > (linha_y + 45): # ENTRADA
-                    entradas += 1
-                    ids_contados.add(id)
-                    lotado = (entradas - saidas) >= limite_maximo
-                    salvar_dados("ENTRADA", entradas - saidas, frame_limpo, lotado)
-                    disparar_alarme("perigo" if lotado else "evento")
-                elif cy < (linha_y - 45): # SAÍDA
-                    if (entradas - saidas) > 0:
-                        saidas += 1
-                        ids_contados.add(id)
-                        salvar_dados("SAIDA", entradas - saidas, frame_limpo, False)
-                        disparar_alarme("evento")
-                    else: ids_contados.add(id)
+            zona = 1 if cy > linha_y + 45 else -1 if cy < linha_y - 45 else 0
+            if zona == 0: continue
+            anterior = lados.get(id)
+            lados[id] = zona
+            if anterior is None or anterior == zona: continue  # só conta quem cruzou
+            if zona == 1: # ENTRADA
+                entradas += 1
+                lotado = (entradas - saidas) >= limite_maximo
+                salvar_dados("ENTRADA", entradas - saidas, frame_limpo, lotado)
+                disparar_alarme("perigo" if lotado else "evento")
+            elif entradas > saidas: # SAÍDA
+                saidas += 1
+                salvar_dados("SAIDA", entradas - saidas, frame_limpo, False)
+                disparar_alarme("evento")
 
         # ATUALIZA AS VARIÁVEIS GLOBAIS PARA O SITE
         ocupacao_viva = max(0, entradas - saidas)
