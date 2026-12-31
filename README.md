@@ -7,12 +7,12 @@ Sistema de Visão Computacional de alta performance desenvolvido para monitorame
 * **Contagem Bidirecional:** Identifica entradas e saídas através de uma linha virtual inteligente.
 * **Dashboard Web Real-time:** Interface moderna via Flask para acompanhamento remoto.
 * **Arquitetura Multithreading:** Garante que a captura da câmera e o servidor web rodem de forma independente e sem atrasos.
-* **Alertas Inteligentes:** Notificações por voz (Linux `spd-say`) e alarmes sonoros configuráveis.
+* **Alertas Inteligentes:** Notificações por voz (Linux `spd-say`) e alarmes sonoros.
 * **Persistência de Dados:** Geração automática de logs em CSV e capturas de tela dos eventos detectados.
 
 ## Como Usar
 
-**Você precisa de:** um computador com Linux (testado no Ubuntu 24) e uma webcam. Não funciona direto no Windows.
+**Você precisa de:** um computador com Linux (Ubuntu ou Debian) e uma webcam. Não funciona direto no Windows.
 
 ### Opção 1: programa pronto (não precisa instalar Python)
 1. Acesse a [página de Releases](https://github.com/Douglas-crypto/Visao-Computacional-Seguranca/releases) e baixe o arquivo `VisionIA` da versão mais recente.
@@ -55,3 +55,12 @@ Para gerar o executável, dentro da pasta do projeto e com o ambiente `venv` ati
 pip install pyinstaller
 pyinstaller --onefile --name VisionIA src/capture.py
 ```
+
+O arquivo é criado em `dist/VisionIA`.
+
+### Pendências
+- Validar a contagem com webcam e pessoas reais.
+- Publicar uma release com o executável atualizado.
+- Exibir mensagem de erro clara quando não houver câmera.
+- Evitar que fotos do mesmo segundo se sobrescrevam.
+- Proteger o painel web com senha.
