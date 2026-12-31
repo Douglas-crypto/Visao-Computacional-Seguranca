@@ -28,3 +28,9 @@ Para garantir que o processamento da câmera não sofra atrasos por conta da int
 3. **Rastreamento:** Identificação de IDs únicos para evitar contagens duplicadas.
 4. **Persistência:** Registro de eventos em CSV e salvamento de fotos em caso de entrada/saída.
 5. **Dashboard:** Atualização em tempo real das variáveis globais consumidas pelo Flask.
+
+## 5. Stack Tecnológica
+* **Linguagem:** Python 3.12 (o binário v1.0.0 foi gerado com 3.13)
+* **Visão Computacional:** OpenCV (MOG2 Background Subtraction + Centroid Tracking)
+* **Web Framework:** Flask
+* **Distribuição:** PyInstaller (Executável Standalone)
