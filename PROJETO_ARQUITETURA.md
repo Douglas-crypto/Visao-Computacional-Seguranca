@@ -5,27 +5,27 @@
 Monitorar e contar objetos/pessoas em tempo real usando Visão Computacional, resolvendo a necessidade de controle de lotação em espaços físicos de forma automatizada.
 
 **Por que?**
-Estudar a integração de modelos de IA e processamento de imagem com persistência de dados e automação no Linux, criando uma solução que seja leve, escalável e de fácil consulta via Web.
+Estudar a integração de processamento de imagem com persistência de dados e automação no Linux, criando uma solução que seja leve, escalável e de fácil consulta via Web.
 
 ## 2. Requisitos Iniciais (Hardware & Software)
 * **SO:** Linux (Ubuntu/Debian com suporte a X11/Wayland).
 * **Hardware:** Webcam integrada ou USB.
 * **Linguagem:** Python 3.12+
-* **Bibliotecas Base:** * `OpenCV`: Processamento de imagem.
+* **Bibliotecas Base:**
+    * `OpenCV`: Processamento de imagem.
     * `Flask`: Interface Web/Dashboard.
     * `Threading`: Processamento paralelo.
 
 ## 3. Arquitetura do Sistema (Final)
-Para garantir que o processamento da câmera não sofra atrasos por conta da interface web, implementamos uma arquitetura **Multithreading**:
+Para a interface web não atrasar o processamento da câmera, o sistema usa duas threads:
 
-1.  **Thread de Visão:** Captura -> Processamento (MOG2) -> Lógica de Contagem -> Logs.
-2.  **Thread de Servidor:** Flask servindo o Dashboard em `0.0.0.0:5000`.
-3.  **Thread de Monitoramento:** Verifica se a porta 5000 está ativa e dispara o navegador automaticamente.
+1. **Thread principal:** abre o navegador depois de verificar a porta 5000 e então executa a visão (captura, MOG2, contagem e logs).
+2. **Thread do servidor:** Flask servindo o Dashboard em `0.0.0.0:5000`.
 
 ## 4. Fluxo de Dados Realizado
 1. **Captura:** Leitura de frames via OpenCV.
 2. **Tratamento:** Aplicação de máscaras de fundo e filtros de contorno.
-3. **Rastreamento:** Identificação de IDs únicos para evitar contagens duplicadas.
+3. **Rastreamento:** Identificação de IDs e contagem apenas quando há cruzamento da linha.
 4. **Persistência:** Registro de eventos em CSV e salvamento de fotos em caso de entrada/saída.
 5. **Dashboard:** Atualização em tempo real das variáveis globais consumidas pelo Flask.
 
